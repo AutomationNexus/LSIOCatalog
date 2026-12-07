@@ -24,9 +24,11 @@ concurrency:
 
 jobs:
   generate:
-    # The org's ARC pool. Label matching requires ALL labels, so a bare
-    # `ubuntu-latest` would resolve to GitHub's hosted pool instead — there are no
-    # hosted runners left in this org, public repos included.
+    # ARC pool, deliberately: this job mints the CI-Bot App token from repo secrets,
+    # so it stays on self-hosted runners even though LSIOCatalog is public — the org's
+    # public-repo exception (`public-repo-ci-github-hosted` in the .github registry)
+    # only covers secret-free jobs. Label matching requires ALL labels; a bare
+    # `ubuntu-latest` would fall through to GitHub's hosted pool.
     runs-on: ["linux", "x64", "k3s", "ubuntu-latest"]
     steps:
       - name: Checkout generator source
